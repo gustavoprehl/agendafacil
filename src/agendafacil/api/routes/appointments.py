@@ -1,17 +1,22 @@
-"""Appointment routes. Contract (schemas, status codes) is final; handlers return 501 until
-issues #6, #7 and #8 are implemented."""
+"""Appointment routes. Contract (schemas, status codes) is final.
+
+Implemented: POST (issue #6). Still 501: availability (issue #7), list/get/cancel (issue #8).
+"""
 
 from datetime import date
 from typing import Annotated, NoReturn
 
-from fastapi import APIRouter, HTTPException, Path, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, status
 
+from agendafacil.api.dependencies import get_appointment_service
 from agendafacil.schemas.appointment import AppointmentCreate, AppointmentOut, AvailabilityOut
 from agendafacil.schemas.error import ErrorResponse
+from agendafacil.services.appointment_service import AppointmentService
 
 router = APIRouter(prefix="/appointments", tags=["appointments"])
 
 AppointmentId = Annotated[int, Path(gt=0, description="Id do agendamento")]
+AppointmentServiceDep = Annotated[AppointmentService, Depends(get_appointment_service)]
 
 _NOT_IMPLEMENTED = {status.HTTP_501_NOT_IMPLEMENTED: {"model": ErrorResponse}}
 _VALIDATION = {status.HTTP_422_UNPROCESSABLE_CONTENT: {"model": ErrorResponse}}
@@ -46,10 +51,20 @@ def get_availability(
     response_model=AppointmentOut,
     status_code=status.HTTP_201_CREATED,
     summary="RF02 – Realizar agendamento",
-    responses={**_VALIDATION, **_NOT_FOUND, **_CONFLICT, **_UNAVAILABLE, **_NOT_IMPLEMENTED},
+    responses={**_VALIDATION, **_NOT_FOUND, **_CONFLICT, **_UNAVAILABLE},
 )
-def create_appointment(payload: AppointmentCreate) -> AppointmentOut:
-    _not_implemented("RF02")
+def create_appointment(
+    payload: AppointmentCreate, appointments: AppointmentServiceDep
+) -> AppointmentOut:
+    """RN01 nome/contato · RN02 serviço cadastrado · RN03 sem data passada ·
+    RN04 sem sobreposição com agendamento ativo · RN07 confirma só após validar tudo."""
+    created = appointments.create(
+        customer_name=payload.customer_name,
+        customer_contact=payload.customer_contact,
+        service_id=payload.service_id,
+        start_at=payload.start_at,
+    )
+    return AppointmentOut.model_validate(created)
 
 
 @router.get(

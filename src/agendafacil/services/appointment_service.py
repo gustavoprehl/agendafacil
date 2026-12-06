@@ -1,9 +1,15 @@
-"""Appointment use cases (RF02, RF03, RF04). Skeleton – implemented in issues #6 and #8."""
+"""Appointment use cases (RF02, RF03, RF04).
 
-from datetime import datetime
+Implemented: ``create`` (issue #6). Pending: ``list_appointments``/``get``/``cancel`` (issue #8).
+"""
+
+from dataclasses import replace
+from datetime import datetime, timedelta, tzinfo
 
 from agendafacil.core.clock import Clock
 from agendafacil.domain.entities import Appointment
+from agendafacil.domain.enums import AppointmentStatus
+from agendafacil.domain.exceptions import PastDateNotAllowed, ServiceNotFound, SlotUnavailable
 from agendafacil.repositories.interfaces import AppointmentRepository, ServiceRepository
 
 
@@ -25,8 +31,34 @@ class AppointmentService:
         service_id: int,
         start_at: datetime,
     ) -> Appointment:
-        """RF02 – validates RN01, RN02, RN03, RN04 and persists atomically (RN07)."""
-        raise NotImplementedError("Issue #6")
+        """RF02. RN01 is enforced by the request schema; the remaining rules are checked here,
+        all *before* anything is persisted (RN07)."""
+        now = self._clock.now()
+        start = self._as_local(start_at, now.tzinfo)
+
+        service = self._services.get_by_id(service_id)
+        if service is None:  # RN02
+            raise ServiceNotFound(service_id)
+
+        if start < now:  # RN03
+            raise PastDateNotAllowed(start)
+
+        end = start + timedelta(minutes=service.duration_minutes)
+        if self._appointments.has_active_overlap(start, end):  # RN04
+            raise SlotUnavailable(start, end)
+
+        created = self._appointments.add(
+            Appointment(
+                customer_name=customer_name,
+                customer_contact=customer_contact,
+                service_id=service_id,
+                start_at=start,
+                end_at=end,
+                status=AppointmentStatus.CONFIRMED,  # RN07: only after every validation
+                created_at=now,
+            )
+        )
+        return self._localize(created, now.tzinfo)
 
     def list_appointments(self) -> list[Appointment]:
         """RF03 – list."""
@@ -39,3 +71,18 @@ class AppointmentService:
     def cancel(self, appointment_id: int) -> Appointment:
         """RF04 – RN05/RN06; raises AppointmentNotFound / AppointmentAlreadyCancelled."""
         raise NotImplementedError("Issue #8")
+
+    @staticmethod
+    def _as_local(value: datetime, tz: tzinfo | None) -> datetime:
+        """Naive input is read in the local timezone; aware input is converted to it."""
+        return value.replace(tzinfo=tz) if value.tzinfo is None else value.astimezone(tz)
+
+    @staticmethod
+    def _localize(appointment: Appointment, tz: tzinfo | None) -> Appointment:
+        """The database returns UTC; the API answers in the local timezone."""
+        return replace(
+            appointment,
+            start_at=appointment.start_at.astimezone(tz),
+            end_at=appointment.end_at.astimezone(tz),
+            created_at=appointment.created_at.astimezone(tz) if appointment.created_at else None,
+        )

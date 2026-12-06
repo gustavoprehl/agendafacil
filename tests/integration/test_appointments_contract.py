@@ -1,6 +1,7 @@
 """Appointment routes are registered with their final contract but still return 501.
 
-These tests will be replaced by real behaviour tests in issues #6, #7 and #8.
+POST /appointments is implemented (issue #6); the remaining routes are replaced by
+real behaviour tests in issues #7 and #8.
 """
 
 import pytest
@@ -17,7 +18,6 @@ VALID_BODY = {
 @pytest.mark.parametrize(
     ("method", "url", "kwargs"),
     [
-        ("POST", "/appointments", {"json": VALID_BODY}),
         ("GET", "/appointments", {}),
         ("GET", "/appointments/1", {}),
         ("PATCH", "/appointments/1/cancel", {}),
