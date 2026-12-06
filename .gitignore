@@ -1,4 +1,35 @@
-.venv/
+# Python
 __pycache__/
-*.db
+*.py[cod]
+*.egg-info/
+build/
+dist/
+
+# Ambientes
+.venv/
+venv/
 .env
+
+# Banco local
+*.db
+*.sqlite3
+data/
+
+# Testes / cobertura / relatórios
+.pytest_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+reports/
+
+# Resultados de desempenho são versionados só quando forem evidência final (git add -f)
+performance/results/*
+!performance/results/.gitkeep
+
+# IDE / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
