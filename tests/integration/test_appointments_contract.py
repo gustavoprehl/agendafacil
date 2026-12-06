@@ -1,6 +1,6 @@
 """Appointment routes are registered with their final contract but still return 501.
 
-These tests will be replaced by real behaviour tests in issues #6–#9.
+These tests will be replaced by real behaviour tests in issues #6, #7 and #8.
 """
 
 import pytest

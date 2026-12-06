@@ -19,7 +19,7 @@ Testes em [`tests/fault_injection/`](../tests/fault_injection/). Para rodar: `ma
 
 ## Cenários
 
-<!-- Preencher uma seção por cenário (issues #17, #18, #19). -->
+<!-- Preencher uma seção por cenário (issues #17 e #18; FI-03 é opcional). -->
 
 ### FI-01 – Exceção na persistência ao criar agendamento (issue #17)
 
@@ -45,7 +45,7 @@ Testes em [`tests/fault_injection/`](../tests/fault_injection/). Para rodar: `ma
 | Evidência | |
 | Melhorias propostas | |
 
-### FI-03 – Timeout/latência na consulta de disponibilidade (issue #19)
+### FI-03 – Timeout/latência na consulta de disponibilidade (opcional, ver #18)
 
 | Item | Descrição |
 |---|---|
