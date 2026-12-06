@@ -6,7 +6,7 @@
 | RF02 | Realizar agendamento (nome, contato, serviço, data/hora de início) | `POST /appointments` | RN01, RN02, RN03, RN04, RN07 | #6 | ✅ |
 | RF03 | Consultar agendamentos (lista e por id) | `GET /appointments`, `GET /appointments/{id}` | – | #8 | 🚧 |
 | RF04 | Cancelar agendamento | `PATCH /appointments/{id}/cancel` | RN05, RN06 | #8 | 🚧 |
-| RF05 | Consultar disponibilidade de horários, impedindo conflitos | `GET /appointments/availability?service_id=&date=` | RN04, RN06 | #7 | 🚧 |
+| RF05 | Consultar disponibilidade de horários, impedindo conflitos | `GET /appointments/availability?service_id=&date=` | RN02, RN04, RN06 | #7 | ✅ |
 
 Rota auxiliar: `GET /health` retorna o estado da API e do banco (200 ou 503).
 
@@ -41,6 +41,25 @@ Resposta `201`:
   "end_at": "2027-01-15T10:30:00-03:00",
   "status": "CONFIRMED",
   "created_at": "2027-01-10T12:00:00-03:00"
+}
+```
+
+### RF05 – exemplo de requisição
+
+```http
+GET /appointments/availability?service_id=4&date=2027-01-15
+```
+
+Resposta `200`:
+
+```json
+{
+  "service_id": 4,
+  "date": "2027-01-15",
+  "slots": [
+    {"start_at": "2027-01-15T08:00:00-03:00", "end_at": "2027-01-15T09:30:00-03:00"},
+    {"start_at": "2027-01-15T08:30:00-03:00", "end_at": "2027-01-15T10:00:00-03:00"}
+  ]
 }
 ```
 

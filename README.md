@@ -52,7 +52,7 @@ Arquitetura: [docs/arquitetura.md](docs/arquitetura.md).
 | GET | `/appointments` | RF03 | 🚧 501 (issue #8) |
 | GET | `/appointments/{id}` | RF03 | 🚧 501 (issue #8) |
 | PATCH | `/appointments/{id}/cancel` | RF04 | 🚧 501 (issue #8) |
-| GET | `/appointments/availability?service_id=&date=` | RF05 | 🚧 501 (issue #7) |
+| GET | `/appointments/availability?service_id=&date=` | RF05 | ✅ |
 
 Regras de negócio RN01–RN07 e decisões de domínio: [docs/regras-de-negocio.md](docs/regras-de-negocio.md).
 

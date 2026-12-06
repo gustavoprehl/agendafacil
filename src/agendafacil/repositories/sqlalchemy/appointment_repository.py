@@ -1,8 +1,7 @@
 """SQLAlchemy AppointmentRepository.
 
-Implemented: ``add`` and ``has_active_overlap`` (issue #6).
-Pending: ``list_active_between`` (issue #7);
-``get_by_id``, ``list_all`` and ``update_status`` (issue #8).
+Implemented: ``add`` and ``has_active_overlap`` (issue #6); ``list_active_between`` (issue #7).
+Pending: ``get_by_id``, ``list_all`` and ``update_status`` (issue #8).
 """
 
 from datetime import datetime
@@ -67,8 +66,18 @@ class SqlAlchemyAppointmentRepository:
     def list_all(self) -> list[Appointment]:
         raise NotImplementedError("Issue #8 – RF03")
 
+    @translate_db_errors
     def list_active_between(self, start: datetime, end: datetime) -> list[Appointment]:
-        raise NotImplementedError("Issue #7 – RF05")
+        query = (
+            select(AppointmentModel)
+            .where(
+                AppointmentModel.status == AppointmentStatus.CONFIRMED.value,
+                AppointmentModel.start_at < end,
+                AppointmentModel.end_at > start,
+            )
+            .order_by(AppointmentModel.start_at)
+        )
+        return [_to_entity(model) for model in self._session.scalars(query)]
 
     def update_status(self, appointment_id: int, status: AppointmentStatus) -> Appointment:
         raise NotImplementedError("Issue #8 – RF04")

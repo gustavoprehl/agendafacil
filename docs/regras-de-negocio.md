@@ -41,6 +41,11 @@ Não existe estado "pendente". Se alguma validação falhar, nada é gravado.
   - não conflita com nenhum agendamento `CONFIRMED` (RN04).
 - Exemplo: uma massagem (90 min) não aparece às 17:00, porque terminaria às 18:30.
 
+- Serviço inexistente → `404 SERVICE_NOT_FOUND`.
+- Dia no passado → `200` com lista vazia.
+- Um agendamento fora do expediente (aceito pelo RF02) também bloqueia os slots que sobrepõe.
+- Os agendamentos ativos do dia são buscados em uma única consulta (`list_active_between`).
+
 ### Serviços
 
 - São **pré-cadastrados via seed** (`python -m agendafacil.seed` ou automaticamente na subida da API).
