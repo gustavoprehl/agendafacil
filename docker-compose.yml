@@ -1,0 +1,33 @@
+services:
+  api:
+    build: .
+    image: agendafacil:dev
+    ports:
+      - "8000:8000"
+    environment:
+      AGENDAFACIL_DATABASE_URL: sqlite:////app/data/agendafacil.db
+      AGENDAFACIL_LOG_LEVEL: INFO
+      AGENDAFACIL_TIMEZONE: America/Sao_Paulo
+    volumes:
+      - agendafacil-data:/app/data
+
+  # Carga opcional: docker compose --profile perf run --rm locust
+  locust:
+    image: locustio/locust:2.48.0
+    profiles: ["perf"]
+    depends_on:
+      api:
+        condition: service_healthy
+    working_dir: /mnt/project
+    volumes:
+      - ./performance:/mnt/project/performance
+    environment:
+      AGENDAFACIL_PERF_SCENARIO: ${AGENDAFACIL_PERF_SCENARIO:-availability}
+    command: >
+      -f performance/locustfile.py --headless -u 10 -r 10 -t 1m
+      --host http://api:8000
+      --csv performance/results/docker_exp --html performance/results/docker_exp.html
+      --only-summary
+
+volumes:
+  agendafacil-data:

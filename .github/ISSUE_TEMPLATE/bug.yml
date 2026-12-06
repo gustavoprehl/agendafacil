@@ -1,0 +1,30 @@
+name: Bug
+description: Comportamento diferente do esperado
+labels: ["type:bug"]
+body:
+  - type: textarea
+    id: passos
+    attributes:
+      label: Passos para reproduzir
+      placeholder: |
+        1. POST /appointments com ...
+        2. ...
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: Resultado esperado
+    validations:
+      required: true
+  - type: textarea
+    id: obtido
+    attributes:
+      label: Resultado obtido
+      description: Inclua o status HTTP, o corpo da resposta e o X-Request-ID.
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Commit / versão

@@ -1,0 +1,28 @@
+name: Teste
+description: Cenário BDD, Fault Injection ou experimento de desempenho
+labels: ["type:test"]
+body:
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo de teste
+      options: [BDD, Fault Injection, Desempenho, Unitário/Integração]
+    validations:
+      required: true
+  - type: textarea
+    id: cenario
+    attributes:
+      label: Cenário
+      description: Funcionalidade, pré-condição, ação e resultado esperado (ou ponto/falha injetada, ou carga).
+    validations:
+      required: true
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Critérios de aceite
+      value: |
+        - [ ] Teste automatizado passando
+        - [ ] Executa no CI
+        - [ ] Evidência registrada em docs/
+    validations:
+      required: true
