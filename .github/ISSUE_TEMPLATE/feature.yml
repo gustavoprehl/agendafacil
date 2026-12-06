@@ -1,0 +1,34 @@
+name: Funcionalidade
+description: Novo requisito funcional (RF) ou regra de negócio (RN)
+title: "RFxx – "
+labels: ["type:feature"]
+body:
+  - type: input
+    id: requisitos
+    attributes:
+      label: Requisitos relacionados
+      placeholder: "RF02, RN03"
+    validations:
+      required: true
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Contexto
+      description: O que precisa ser feito e por quê.
+    validations:
+      required: true
+  - type: textarea
+    id: criterios
+    attributes:
+      label: Critérios de aceite
+      value: |
+        - [ ] 
+        - [ ] Testes unitários
+        - [ ] Testes de integração
+    validations:
+      required: true
+  - type: textarea
+    id: endpoints
+    attributes:
+      label: Endpoints / contrato
+      description: Método, rota, códigos de resposta.
