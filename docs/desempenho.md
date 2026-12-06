@@ -9,6 +9,7 @@
 | Cenário Locust | `AGENDAFACIL_PERF_SCENARIO=availability` |
 | Experimento A | 10 usuários, spawn 10/s, 1 min – `make perf-a` |
 | Experimento B | 30 usuários, spawn 30/s, 1 min – `make perf-b` |
+| Host | `http://127.0.0.1:8000` (no Windows, `localhost` tenta IPv6 antes e soma ~2 s à 1ª conexão) |
 | Tempo de espera por usuário | 0,5 s a 1,5 s |
 | Máquina | <!-- CPU, RAM, SO --> |
 | API | <!-- uvicorn, nº de workers, versão --> |

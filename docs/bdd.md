@@ -20,6 +20,7 @@ behave --junit --junit-directory reports/behave   # gera o relatório JUnit (com
 
 | Feature | Cenário | Tipo | Regra | Issue | Status |
 |---|---|---|---|---|---|
+| `consultar_servicos.feature` | Listar os serviços cadastrados | sucesso (configuração do behave) | RF01 | #11 | ✅ |
 | `agendamento.feature` | Agendamento realizado com sucesso | sucesso | RF02, RN07 | #12 | ⏳ |
 | `agendamento.feature` | Impedir agendamento em horário ocupado | regra de negócio | RN04 | #13 | ⏳ |
 | `agendamento.feature` | Rejeitar agendamento em data passada | falha | RN03 | #14 | ⏳ |

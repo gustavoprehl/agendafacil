@@ -42,7 +42,7 @@ Arquitetura: [docs/arquitetura.md](docs/arquitetura.md).
 | Método | Rota | Requisito | Status |
 |---|---|---|---|
 | GET | `/health` | – | ✅ |
-| GET | `/services` | RF01 | 🚧 issue #5 |
+| GET | `/services` | RF01 | ✅ |
 | POST | `/appointments` | RF02 | 🚧 501 (issue #6) |
 | GET | `/appointments` | RF03 | 🚧 501 (issue #8) |
 | GET | `/appointments/{id}` | RF03 | 🚧 501 (issue #8) |
