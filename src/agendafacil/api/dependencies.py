@@ -20,6 +20,7 @@ from agendafacil.repositories.sqlalchemy.appointment_repository import (
 from agendafacil.repositories.sqlalchemy.service_repository import SqlAlchemyServiceRepository
 from agendafacil.services.appointment_service import AppointmentService
 from agendafacil.services.availability_service import AvailabilityService
+from agendafacil.services.catalog_service import CatalogService
 
 
 def get_settings(request: Request) -> Settings:
@@ -55,6 +56,10 @@ ServiceRepoDep = Annotated[ServiceRepository, Depends(get_service_repository)]
 AppointmentRepoDep = Annotated[AppointmentRepository, Depends(get_appointment_repository)]
 ClockDep = Annotated[Clock, Depends(get_clock)]
 SettingsDep = Annotated[Settings, Depends(get_settings)]
+
+
+def get_catalog_service(services: ServiceRepoDep) -> CatalogService:
+    return CatalogService(services)
 
 
 def get_appointment_service(
