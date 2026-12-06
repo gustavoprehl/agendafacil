@@ -3,7 +3,7 @@
 | Id | Funcionalidade | Endpoint | Regras | Issue | Status |
 |---|---|---|---|---|---|
 | RF01 | Consultar serviços (nome, descrição, preço, duração em minutos) | `GET /services` | – | #5 | ✅ |
-| RF02 | Realizar agendamento (nome, contato, serviço, data/hora de início) | `POST /appointments` | RN01, RN02, RN03, RN04, RN07 | #6 | 🚧 |
+| RF02 | Realizar agendamento (nome, contato, serviço, data/hora de início) | `POST /appointments` | RN01, RN02, RN03, RN04, RN07 | #6 | ✅ |
 | RF03 | Consultar agendamentos (lista e por id) | `GET /appointments`, `GET /appointments/{id}` | – | #8 | 🚧 |
 | RF04 | Cancelar agendamento | `PATCH /appointments/{id}/cancel` | RN05, RN06 | #8 | 🚧 |
 | RF05 | Consultar disponibilidade de horários, impedindo conflitos | `GET /appointments/availability?service_id=&date=` | RN04, RN06 | #7 | 🚧 |
