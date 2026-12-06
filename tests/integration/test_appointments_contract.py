@@ -1,7 +1,7 @@
 """Appointment routes are registered with their final contract but still return 501.
 
-POST /appointments is implemented (issue #6); the remaining routes are replaced by
-real behaviour tests in issues #7 and #8.
+POST /appointments (issue #6) and availability (issue #7) are implemented; the remaining
+routes are replaced by real behaviour tests in issue #8.
 """
 
 import pytest
@@ -21,7 +21,6 @@ VALID_BODY = {
         ("GET", "/appointments", {}),
         ("GET", "/appointments/1", {}),
         ("PATCH", "/appointments/1/cancel", {}),
-        ("GET", "/appointments/availability", {"params": {"service_id": 1, "date": "2026-01-20"}}),
     ],
 )
 def test_route_is_registered_and_not_implemented(

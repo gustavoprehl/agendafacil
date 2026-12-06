@@ -97,3 +97,33 @@ def test_appointment_repository_add_and_overlap(database: Database) -> None:
             start + timedelta(minutes=30), start + timedelta(hours=1)
         )
         assert not repo.has_active_overlap(start - timedelta(minutes=30), start)
+
+
+def test_appointment_repository_list_active_between(database: Database) -> None:
+    day = FIXED_NOW + timedelta(days=1)
+
+    def appointment(offset_min: int, minutes: int, status: AppointmentStatus) -> Appointment:
+        start = day + timedelta(minutes=offset_min)
+        return Appointment(
+            customer_name="Ana",
+            customer_contact="ana@example.com",
+            service_id=1,
+            start_at=start,
+            end_at=start + timedelta(minutes=minutes),
+            status=status,
+        )
+
+    with database.session_scope() as session:
+        SqlAlchemyServiceRepository(session).add(SERVICE)
+        repo = SqlAlchemyAppointmentRepository(session)
+        late = repo.add(appointment(120, 30, AppointmentStatus.CONFIRMED))
+        early = repo.add(appointment(0, 60, AppointmentStatus.CONFIRMED))
+        repo.add(appointment(60, 30, AppointmentStatus.CANCELLED))
+        repo.add(appointment(-60, 60, AppointmentStatus.CONFIRMED))
+
+    with database.session_scope() as session:
+        repo = SqlAlchemyAppointmentRepository(session)
+        window = repo.list_active_between(day, day + timedelta(hours=3))
+        assert [a.id for a in window] == [early.id, late.id]
+        assert window[0].start_at == day
+        assert repo.list_active_between(day + timedelta(minutes=60), day + timedelta(hours=2)) == []
