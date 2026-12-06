@@ -10,4 +10,8 @@ OUT="performance/results/exp_a"
 mkdir -p performance/results
 
 echo "Experimento A | host=$HOST | cenário=${AGENDAFACIL_PERF_SCENARIO:-availability} | usuários=10"
-locust -f performance/locustfile.py   --headless -u 10 -r 10 -t 1m   --host "$HOST"   --csv "$OUT" --html "$OUT.html"   --only-summary
+locust -f performance/locustfile.py \
+  --headless -u 10 -r 10 -t 1m \
+  --host "$HOST" \
+  --csv "$OUT" --html "$OUT.html" \
+  --only-summary
