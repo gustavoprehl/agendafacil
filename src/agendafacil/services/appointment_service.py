@@ -1,4 +1,4 @@
-"""Appointment use cases (RF02, RF03, RF04). Skeleton – implemented in issues #6, #8 and #9."""
+"""Appointment use cases (RF02, RF03, RF04). Skeleton – implemented in issues #6 and #8."""
 
 from datetime import datetime
 
@@ -26,7 +26,7 @@ class AppointmentService:
         start_at: datetime,
     ) -> Appointment:
         """RF02 – validates RN01, RN02, RN03, RN04 and persists atomically (RN07)."""
-        raise NotImplementedError("Issue #6 / #7")
+        raise NotImplementedError("Issue #6")
 
     def list_appointments(self) -> list[Appointment]:
         """RF03 – list."""
@@ -38,4 +38,4 @@ class AppointmentService:
 
     def cancel(self, appointment_id: int) -> Appointment:
         """RF04 – RN05/RN06; raises AppointmentNotFound / AppointmentAlreadyCancelled."""
-        raise NotImplementedError("Issue #9")
+        raise NotImplementedError("Issue #8")

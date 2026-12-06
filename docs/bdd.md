@@ -20,12 +20,13 @@ behave --junit --junit-directory reports/behave   # gera o relatório JUnit (com
 
 | Feature | Cenário | Tipo | Regra | Issue | Status |
 |---|---|---|---|---|---|
+| `consultar_servicos.feature` | Listar os serviços cadastrados | sucesso (configuração do behave) | RF01 | #11 | ✅ |
 | `agendamento.feature` | Agendamento realizado com sucesso | sucesso | RF02, RN07 | #12 | ⏳ |
-| `agendamento.feature` | Impedir agendamento em horário ocupado | regra de negócio | RN04 | #13 | ⏳ |
-| `agendamento.feature` | Rejeitar agendamento em data passada | falha | RN03 | #14 | ⏳ |
+| `agendamento.feature` | Impedir agendamento em horário ocupado | regra de negócio | RN04 | #12 | ⏳ |
+| `agendamento.feature` | Rejeitar agendamento em data passada | falha | RN03 | #12 | ⏳ |
 | `cancelamento.feature` | Cancelar agendamento libera o horário | regra de negócio | RN05, RN06 | #15 | ⏳ |
 
 ## Evidências
 
-Relatórios e prints em [`docs/evidencias/`](evidencias/) (issue #16). O CI publica o relatório JUnit
+Relatórios e prints em [`docs/evidencias/`](evidencias/) (issue #15). O CI publica o relatório JUnit
 como artefato `test-reports`.

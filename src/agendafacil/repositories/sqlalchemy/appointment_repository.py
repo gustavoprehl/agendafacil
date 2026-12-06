@@ -1,4 +1,4 @@
-"""SQLAlchemy AppointmentRepository – signatures only; implemented in issues #6, #7, #8 and #9."""
+"""SQLAlchemy AppointmentRepository – signatures only; implemented in issues #6, #7 and #8."""
 
 from datetime import datetime
 
@@ -25,7 +25,7 @@ class SqlAlchemyAppointmentRepository:
         raise NotImplementedError("Issue #7 – RF05")
 
     def has_active_overlap(self, start: datetime, end: datetime) -> bool:
-        raise NotImplementedError("Issue #7 – RN04")
+        raise NotImplementedError("Issue #6 – RN04")
 
     def update_status(self, appointment_id: int, status: AppointmentStatus) -> Appointment:
-        raise NotImplementedError("Issue #9 – RF04")
+        raise NotImplementedError("Issue #8 – RF04")

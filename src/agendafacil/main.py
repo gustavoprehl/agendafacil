@@ -6,12 +6,13 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 
 from agendafacil import __version__
-from agendafacil.api.routes import appointments, health
+from agendafacil.api.routes import appointments, health, services
 from agendafacil.core.clock import Clock, SystemClock
 from agendafacil.core.config import Settings, get_settings
 from agendafacil.core.database import Database
 from agendafacil.core.errors import register_exception_handlers
 from agendafacil.core.logging import configure_logging, register_request_logging
+from agendafacil.seed import run_seed
 
 
 def create_app(
@@ -27,6 +28,8 @@ def create_app(
     @asynccontextmanager
     async def lifespan(_: FastAPI) -> AsyncIterator[None]:
         database.create_schema()
+        if settings.seed_on_startup:
+            run_seed(database)
         yield
         database.dispose()
 
@@ -43,5 +46,6 @@ def create_app(
     register_request_logging(app)
     register_exception_handlers(app)
     app.include_router(health.router)
+    app.include_router(services.router)
     app.include_router(appointments.router)
     return app

@@ -1,5 +1,5 @@
 """Appointment routes. Contract (schemas, status codes) is final; handlers return 501 until
-issues #6–#9 are implemented."""
+issues #6, #7 and #8 are implemented."""
 
 from datetime import date
 from typing import Annotated, NoReturn

@@ -1,11 +1,11 @@
 #!/usr/bin/env bash
 # Experimento B – 30 usuários simultâneos, spawn rate 30/s, duração de 1 minuto.
 # Mesmas condições do experimento A (mesmo host, banco recém-populado, mesmo cenário).
-# Uso: HOST=http://localhost:8000 AGENDAFACIL_PERF_SCENARIO=availability ./performance/run_experiment_b.sh
+# Uso: HOST=http://127.0.0.1:8000 AGENDAFACIL_PERF_SCENARIO=availability ./performance/run_experiment_b.sh
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-HOST="${HOST:-http://localhost:8000}"
+HOST="${HOST:-http://127.0.0.1:8000}"  # 127.0.0.1: on Windows "localhost" tries IPv6 first (~2 s delay)
 OUT="performance/results/exp_b"
 mkdir -p performance/results
 

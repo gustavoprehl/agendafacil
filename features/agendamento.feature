@@ -6,5 +6,5 @@ Funcionalidade: Realizar agendamento
 
   # Cenários planejados (Desafio 1 – BDD):
   #   - Agendamento realizado com sucesso ............ issue #12
-  #   - Impedir agendamento em horário ocupado (RN04) . issue #13
-  #   - Rejeitar agendamento em data passada (RN03) ... issue #14
+  #   - Impedir agendamento em horário ocupado (RN04) . issue #12
+  #   - Rejeitar agendamento em data passada (RN03) ... issue #12
