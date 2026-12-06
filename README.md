@@ -16,8 +16,13 @@ O sistema é deliberadamente simples. O foco é ter código **testável** em tr�
 
 ## Integrantes
 
-- _a preencher_
-- _a preencher_
+| Nome | GitHub |
+|---|---|
+| Arthur Panzera | [@ArthurPanzera13](https://github.com/ArthurPanzera13) |
+| Diogo C Brunoro | [@DiogoBrunoro](https://github.com/DiogoBrunoro) |
+| Felipe Pereira | [@felipeaps46](https://github.com/felipeaps46) |
+| Gabriel Reis | [@GabrielReiiss](https://github.com/GabrielReiiss) |
+| Gustavo Prehl | [@gustavoprehl](https://github.com/gustavoprehl) |
 
 ## Stack
 
@@ -43,7 +48,7 @@ Arquitetura: [docs/arquitetura.md](docs/arquitetura.md).
 |---|---|---|---|
 | GET | `/health` | – | ✅ |
 | GET | `/services` | RF01 | ✅ |
-| POST | `/appointments` | RF02 | 🚧 501 (issue #6) |
+| POST | `/appointments` | RF02 | ✅ |
 | GET | `/appointments` | RF03 | 🚧 501 (issue #8) |
 | GET | `/appointments/{id}` | RF03 | 🚧 501 (issue #8) |
 | PATCH | `/appointments/{id}/cancel` | RF04 | 🚧 501 (issue #8) |
@@ -86,6 +91,9 @@ Os experimentos de desempenho precisam da API rodando em outro terminal (`make r
 Os resultados (CSV + HTML) vão para `performance/results/`.
 
 ### Docker
+
+Validado com Docker 29.10 (Docker Desktop no Windows): healthcheck, seed persistido em volume e
+Locust no profile `perf`.
 
 ```bash
 docker compose up --build                          # API em http://localhost:8000
