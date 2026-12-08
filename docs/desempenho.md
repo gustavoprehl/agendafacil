@@ -11,7 +11,7 @@
 | Experimento B | 30 usuários, spawn 30/s, 1 min – `make perf-b` |
 | Host | `http://127.0.0.1:8000` (no Windows, `localhost` tenta IPv6 antes e soma ~2 s à 1ª conexão) |
 | Tempo de espera por usuário | 0,5 s a 1,5 s |
-| Máquina | Intel Core i7-13620H (10v núcleos / 16 threads), 7,6 GB de RAM (~0,8 GB livres), Windows 11 Enterprise |
+| Máquina | Intel Core i7-13620H (10 núcleos / 16 threads), 7,6 GB de RAM (~0,8 GB livres), Windows 11 Enterprise |
 | API | Python 3.14.7, FastAPI 0.165.2, uvicorn 0.55.0 com 1 worker e sem `--reload`, log em nível `INFO` |
 | Banco | SQLite em arquivo, recriado antes de cada experimento só com o seed padrão (4 serviços, 0 agendamentos) |
 | Data da execução | 08/12/2026 |
