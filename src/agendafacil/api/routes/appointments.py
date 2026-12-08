@@ -1,12 +1,9 @@
-"""Appointment routes. Contract (schemas, status codes) is final.
-
-Implemented: POST (issue #6), availability (issue #7). Still 501: list/get/cancel (issue #8).
-"""
+"""Appointment routes: RF02 create (#6), RF05 availability (#7), RF03/RF04 (#8)."""
 
 from datetime import date
-from typing import Annotated, NoReturn
+from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, Path, Query, status
+from fastapi import APIRouter, Depends, Path, Query, status
 
 from agendafacil.api.dependencies import get_appointment_service, get_availability_service
 from agendafacil.schemas.appointment import (
@@ -25,18 +22,10 @@ AppointmentId = Annotated[int, Path(gt=0, description="Id do agendamento")]
 AppointmentServiceDep = Annotated[AppointmentService, Depends(get_appointment_service)]
 AvailabilityServiceDep = Annotated[AvailabilityService, Depends(get_availability_service)]
 
-_NOT_IMPLEMENTED = {status.HTTP_501_NOT_IMPLEMENTED: {"model": ErrorResponse}}
 _VALIDATION = {status.HTTP_422_UNPROCESSABLE_CONTENT: {"model": ErrorResponse}}
 _NOT_FOUND = {status.HTTP_404_NOT_FOUND: {"model": ErrorResponse}}
 _CONFLICT = {status.HTTP_409_CONFLICT: {"model": ErrorResponse}}
 _UNAVAILABLE = {status.HTTP_503_SERVICE_UNAVAILABLE: {"model": ErrorResponse}}
-
-
-def _not_implemented(requirement: str) -> NoReturn:
-    raise HTTPException(
-        status_code=status.HTTP_501_NOT_IMPLEMENTED,
-        detail=f"{requirement} ainda não implementado.",
-    )
 
 
 # Declared before "/{appointment_id}" so "availability" is not parsed as an id.
@@ -85,27 +74,35 @@ def create_appointment(
     "",
     response_model=list[AppointmentOut],
     summary="RF03 – Listar agendamentos",
-    responses={**_UNAVAILABLE, **_NOT_IMPLEMENTED},
+    responses={**_UNAVAILABLE},
 )
-def list_appointments() -> list[AppointmentOut]:
-    _not_implemented("RF03")
+def list_appointments(appointments: AppointmentServiceDep) -> list[AppointmentOut]:
+    """Todos os agendamentos (inclusive cancelados), ordenados pelo início."""
+    return [AppointmentOut.model_validate(a) for a in appointments.list_appointments()]
 
 
 @router.get(
     "/{appointment_id}",
     response_model=AppointmentOut,
     summary="RF03 – Consultar agendamento por id",
-    responses={**_NOT_FOUND, **_UNAVAILABLE, **_NOT_IMPLEMENTED},
+    responses={**_NOT_FOUND, **_UNAVAILABLE},
 )
-def get_appointment(appointment_id: AppointmentId) -> AppointmentOut:
-    _not_implemented("RF03")
+def get_appointment(
+    appointment_id: AppointmentId, appointments: AppointmentServiceDep
+) -> AppointmentOut:
+    """RN05 – id inexistente → 404 APPOINTMENT_NOT_FOUND."""
+    return AppointmentOut.model_validate(appointments.get(appointment_id))
 
 
 @router.patch(
     "/{appointment_id}/cancel",
     response_model=AppointmentOut,
     summary="RF04 – Cancelar agendamento",
-    responses={**_NOT_FOUND, **_CONFLICT, **_UNAVAILABLE, **_NOT_IMPLEMENTED},
+    responses={**_NOT_FOUND, **_CONFLICT, **_UNAVAILABLE},
 )
-def cancel_appointment(appointment_id: AppointmentId) -> AppointmentOut:
-    _not_implemented("RF04")
+def cancel_appointment(
+    appointment_id: AppointmentId, appointments: AppointmentServiceDep
+) -> AppointmentOut:
+    """RN05 só cancela agendamento existente e ativo (409 se já cancelado) ·
+    RN06 o horário cancelado volta a ficar disponível."""
+    return AppointmentOut.model_validate(appointments.cancel(appointment_id))
