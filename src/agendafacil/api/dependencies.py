@@ -41,7 +41,10 @@ def get_session(database: Annotated[Database, Depends(get_database)]) -> Iterato
         yield session
 
 
-SessionDep = Annotated[Session, Depends(get_session)]
+# scope="function": the commit runs when the endpoint returns, *before* the response is sent.
+# With the default ("request") the commit would run after the response, so a commit failure
+# would reach the client as 200/201 even though nothing was stored (found by FI-02, issue #18).
+SessionDep = Annotated[Session, Depends(get_session, scope="function")]
 
 
 def get_service_repository(session: SessionDep) -> ServiceRepository:

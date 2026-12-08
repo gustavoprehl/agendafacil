@@ -1,14 +1,18 @@
-﻿============================= test session starts =============================
-platform win32 -- Python 3.13.1, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\diogo\OneDrive\Área de Trabalho\Lab\agendafacil\.venv\Scripts\python.exe
-cachedir: .pytest_cache
-rootdir: C:\Users\diogo\OneDrive\Área de Trabalho\Lab\agendafacil
+============================= test session starts =============================
+platform win32 -- Python 3.12.3, pytest-9.2.0, pluggy-1.7.0 -- C:\Users\user\Documents\projetos.WEB\6semestre\Testes\agendafacil\.venv\Scripts\python.exe
+rootdir: C:\Users\user\Documents\projetos.WEB\6semestre\Testes\agendafacil
 configfile: pyproject.toml
 plugins: anyio-4.16.0, platformdirs-4.14.9, cov-7.1.0
-collecting ... collected 4 items
+collecting ... collected 9 items
 
-tests/fault_injection/test_fi01_create_persistence.py::test_fi01_repository_add_raises PASSED [ 25%]
-tests/fault_injection/test_fi01_create_persistence.py::test_fi01_driver_error_on_flush_is_translated PASSED [ 50%]
-tests/fault_injection/test_fi01_create_persistence.py::test_fi01_failure_after_flush_is_rolled_back PASSED [ 75%]
-tests/fault_injection/test_fi01_create_persistence.py::test_fi01_failure_is_logged_with_request_id PASSED [100%]
+tests/fault_injection/test_fi01_create_persistence.py::test_fi01_repository_add_raises PASSED [ 11%]
+tests/fault_injection/test_fi01_create_persistence.py::test_fi01_driver_error_on_flush_is_translated PASSED [ 22%]
+tests/fault_injection/test_fi01_create_persistence.py::test_fi01_failure_after_flush_is_rolled_back PASSED [ 33%]
+tests/fault_injection/test_fi01_create_persistence.py::test_fi01_failure_is_logged_with_request_id PASSED [ 44%]
+tests/fault_injection/test_fi02_cancel_persistence.py::test_fi02_repository_update_status_raises PASSED [ 55%]
+tests/fault_injection/test_fi02_cancel_persistence.py::test_fi02_driver_error_on_flush_is_translated PASSED [ 66%]
+tests/fault_injection/test_fi02_cancel_persistence.py::test_fi02_failure_after_flush_is_rolled_back PASSED [ 77%]
+tests/fault_injection/test_fi02_cancel_persistence.py::test_fi02_commit_failure_is_rolled_back PASSED [ 88%]
+tests/fault_injection/test_fi02_cancel_persistence.py::test_fi02_failure_is_logged_with_request_id PASSED [100%]
 
-============================== 4 passed in 0.26s ==============================
+============================== 9 passed in 0.61s ==============================
