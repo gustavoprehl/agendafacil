@@ -26,12 +26,12 @@ Testes em [`tests/fault_injection/`](../tests/fault_injection/). Para rodar: `ma
 | Item | Descrição |
 |---|---|
 | Funcionalidade | RF02 – `POST /appointments` |
-| Ponto de injeção | |
-| Falha injetada | |
+| Ponto de injeção | Fronteira do repositório (`AppointmentRepository.add`) e da sessão SQLAlchemy (`Session.flush`) |
+| Falha injetada | Três variantes: **(a)** `dependency_overrides` troca o repositório por um cujo `add` lança `PersistenceError`; **(b)** `mock.patch(Session.flush)` simula erro do driver (`OperationalError: disk I/O error`); **(c)** o `add` real grava a linha (flush) e **depois** a falha é lançada (escrita parcial) |
 | Comportamento esperado | 503 `PERSISTENCE_ERROR`; nenhum registro gravado; horário continua livre |
-| Comportamento observado | |
-| Evidência | |
-| Melhorias propostas | |
+| Comportamento observado | Nas três variantes: 503 com `{"error": {"code": "PERSISTENCE_ERROR", ...}}`, sem stack trace nem detalhes do banco no corpo; 0 registros na tabela; após remover a falha, o mesmo horário é agendado com 201. Na variante (b), o `translate_db_errors` converte o `OperationalError` em `PersistenceError`. Na (c), a linha já enviada ao banco é desfeita pelo rollback do `session_scope` (RN07). O erro aparece no log em nível `ERROR`, com `exc_info` e o `request_id` da requisição (também devolvido no header `X-Request-ID`) |
+| Evidência | [`tests/fault_injection/test_fi01_create_persistence.py`](../tests/fault_injection/test_fi01_create_persistence.py) – 4 testes passando (`make fault`). Teste de mutação: trocar `session.rollback()` por `session.commit()` no `session_scope` faz 3 dos 4 testes falharem, o que mostra que eles de fato detectam a ausência de rollback |
+| Melhorias propostas | 1) **Retry com backoff** para falhas transitórias (ex.: `database is locked` no SQLite), limitado a 2–3 tentativas; 2) header **`Retry-After`** na resposta 503 para orientar o cliente; 3) **idempotência** do `POST` (chave `Idempotency-Key`) para que um retry do cliente após falha não crie agendamento duplicado; 4) **métrica/alerta** de taxa de `PERSISTENCE_ERROR` para detectar degradação do banco |
 
 ### FI-02 – Falha ao atualizar status no cancelamento (issue #18)
 
