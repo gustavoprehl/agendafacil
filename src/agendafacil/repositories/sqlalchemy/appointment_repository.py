@@ -1,7 +1,7 @@
 """SQLAlchemy AppointmentRepository.
 
-Implemented: ``add`` and ``has_active_overlap`` (issue #6); ``list_active_between`` (issue #7).
-Pending: ``get_by_id``, ``list_all`` and ``update_status`` (issue #8).
+``add``/``has_active_overlap`` (issue #6), ``list_active_between`` (issue #7),
+``get_by_id``/``list_all``/``update_status`` (issue #8).
 """
 
 from datetime import datetime
@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 
 from agendafacil.domain.entities import Appointment
 from agendafacil.domain.enums import AppointmentStatus
+from agendafacil.domain.exceptions import AppointmentNotFound
 from agendafacil.repositories.sqlalchemy.errors import translate_db_errors
 from agendafacil.repositories.sqlalchemy.models import AppointmentModel
 
@@ -60,11 +61,15 @@ class SqlAlchemyAppointmentRepository:
         )
         return bool(self._session.scalar(query))
 
+    @translate_db_errors
     def get_by_id(self, appointment_id: int) -> Appointment | None:
-        raise NotImplementedError("Issue #8 – RF03")
+        model = self._session.get(AppointmentModel, appointment_id)
+        return _to_entity(model) if model is not None else None
 
+    @translate_db_errors
     def list_all(self) -> list[Appointment]:
-        raise NotImplementedError("Issue #8 – RF03")
+        query = select(AppointmentModel).order_by(AppointmentModel.start_at, AppointmentModel.id)
+        return [_to_entity(model) for model in self._session.scalars(query)]
 
     @translate_db_errors
     def list_active_between(self, start: datetime, end: datetime) -> list[Appointment]:
@@ -79,5 +84,11 @@ class SqlAlchemyAppointmentRepository:
         )
         return [_to_entity(model) for model in self._session.scalars(query)]
 
+    @translate_db_errors
     def update_status(self, appointment_id: int, status: AppointmentStatus) -> Appointment:
-        raise NotImplementedError("Issue #8 – RF04")
+        model = self._session.get(AppointmentModel, appointment_id)
+        if model is None:
+            raise AppointmentNotFound(appointment_id)
+        model.status = status.value
+        self._session.flush()  # commit happens at the end of the request
+        return _to_entity(model)

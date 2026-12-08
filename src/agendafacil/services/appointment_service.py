@@ -1,6 +1,6 @@
 """Appointment use cases (RF02, RF03, RF04).
 
-Implemented: ``create`` (issue #6). Pending: ``list_appointments``/``get``/``cancel`` (issue #8).
+``create`` (issue #6), ``list_appointments``/``get``/``cancel`` (issue #8).
 """
 
 from dataclasses import replace
@@ -9,7 +9,13 @@ from datetime import datetime, timedelta, tzinfo
 from agendafacil.core.clock import Clock
 from agendafacil.domain.entities import Appointment
 from agendafacil.domain.enums import AppointmentStatus
-from agendafacil.domain.exceptions import PastDateNotAllowed, ServiceNotFound, SlotUnavailable
+from agendafacil.domain.exceptions import (
+    AppointmentAlreadyCancelled,
+    AppointmentNotFound,
+    PastDateNotAllowed,
+    ServiceNotFound,
+    SlotUnavailable,
+)
 from agendafacil.repositories.interfaces import AppointmentRepository, ServiceRepository
 
 
@@ -61,16 +67,28 @@ class AppointmentService:
         return self._localize(created, now.tzinfo)
 
     def list_appointments(self) -> list[Appointment]:
-        """RF03 – list."""
-        raise NotImplementedError("Issue #8")
+        """RF03 – every appointment, ordered by start."""
+        tz = self._clock.now().tzinfo
+        return [self._localize(a, tz) for a in self._appointments.list_all()]
 
     def get(self, appointment_id: int) -> Appointment:
         """RF03 – by id; raises AppointmentNotFound."""
-        raise NotImplementedError("Issue #8")
+        return self._localize(self._find(appointment_id), self._clock.now().tzinfo)
 
     def cancel(self, appointment_id: int) -> Appointment:
-        """RF04 – RN05/RN06; raises AppointmentNotFound / AppointmentAlreadyCancelled."""
-        raise NotImplementedError("Issue #8")
+        """RF04. RN05: only an existing, non-cancelled appointment can be cancelled.
+        RN06: once CANCELLED it no longer counts as active, so the slot is free again."""
+        appointment = self._find(appointment_id)
+        if appointment.status is AppointmentStatus.CANCELLED:  # RN05
+            raise AppointmentAlreadyCancelled(appointment_id)
+        updated = self._appointments.update_status(appointment_id, AppointmentStatus.CANCELLED)
+        return self._localize(updated, self._clock.now().tzinfo)
+
+    def _find(self, appointment_id: int) -> Appointment:
+        appointment = self._appointments.get_by_id(appointment_id)
+        if appointment is None:  # RN05
+            raise AppointmentNotFound(appointment_id)
+        return appointment
 
     @staticmethod
     def _as_local(value: datetime, tz: tzinfo | None) -> datetime:

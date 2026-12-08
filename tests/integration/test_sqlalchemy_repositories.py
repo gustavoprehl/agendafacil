@@ -127,3 +127,36 @@ def test_appointment_repository_list_active_between(database: Database) -> None:
         assert [a.id for a in window] == [early.id, late.id]
         assert window[0].start_at == day
         assert repo.list_active_between(day + timedelta(minutes=60), day + timedelta(hours=2)) == []
+
+
+def test_appointment_repository_get_list_and_update_status(database: Database) -> None:
+    day = FIXED_NOW + timedelta(days=1)
+
+    def appointment(offset_min: int) -> Appointment:
+        start = day + timedelta(minutes=offset_min)
+        return Appointment(
+            customer_name="Ana",
+            customer_contact="ana@example.com",
+            service_id=1,
+            start_at=start,
+            end_at=start + timedelta(minutes=30),
+            status=AppointmentStatus.CONFIRMED,
+        )
+
+    with database.session_scope() as session:
+        SqlAlchemyServiceRepository(session).add(SERVICE)
+        repo = SqlAlchemyAppointmentRepository(session)
+        late = repo.add(appointment(120))
+        early = repo.add(appointment(0))
+
+    with database.session_scope() as session:
+        repo = SqlAlchemyAppointmentRepository(session)
+        assert [a.id for a in repo.list_all()] == [early.id, late.id]
+        assert repo.get_by_id(late.id) == late
+        assert repo.get_by_id(999) is None
+        cancelled = repo.update_status(early.id, AppointmentStatus.CANCELLED)
+        assert cancelled.status is AppointmentStatus.CANCELLED
+
+    with database.session_scope() as session:
+        stored = SqlAlchemyAppointmentRepository(session).get_by_id(early.id)
+        assert stored is not None and stored.status is AppointmentStatus.CANCELLED

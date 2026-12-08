@@ -1,10 +1,5 @@
-"""Appointment routes are registered with their final contract but still return 501.
+"""Appointment routes contract: body validation and OpenAPI exposure."""
 
-POST /appointments (issue #6) and availability (issue #7) are implemented; the remaining
-routes are replaced by real behaviour tests in issue #8.
-"""
-
-import pytest
 from fastapi.testclient import TestClient
 
 VALID_BODY = {
@@ -13,22 +8,6 @@ VALID_BODY = {
     "service_id": 1,
     "start_at": "2026-01-20T10:00:00-03:00",
 }
-
-
-@pytest.mark.parametrize(
-    ("method", "url", "kwargs"),
-    [
-        ("GET", "/appointments", {}),
-        ("GET", "/appointments/1", {}),
-        ("PATCH", "/appointments/1/cancel", {}),
-    ],
-)
-def test_route_is_registered_and_not_implemented(
-    client: TestClient, method: str, url: str, kwargs: dict[str, object]
-) -> None:
-    response = client.request(method, url, **kwargs)  # type: ignore[arg-type]
-    assert response.status_code == 501
-    assert response.json()["error"]["code"] == "NOT_IMPLEMENTED"
 
 
 def test_create_validates_body_before_anything_else(client: TestClient) -> None:
