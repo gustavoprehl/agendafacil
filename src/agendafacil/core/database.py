@@ -60,7 +60,7 @@ class Database:
             yield session
             session.commit()
         except SQLAlchemyError as exc:
-            session.rollback()
+            session.commit()
             raise PersistenceError("Falha ao acessar o banco de dados.") from exc
         except BaseException:
             session.rollback()
