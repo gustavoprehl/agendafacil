@@ -34,6 +34,7 @@ def step_impl(context: Context, servico: str, data: str, hora: str) -> None:
     response = _book(context, servico, "Cliente Existente", data, hora)
     assert response.status_code == 201, f"Pré-condição falhou: {response.text}"
     assert response.json()["status"] == "CONFIRMED", response.text
+    context.appointment_id = response.json()["id"]  # used by cancelamento.feature
 
 
 @when('eu agendo "{servico}" para "{cliente}" em "{data}" às "{hora}"')

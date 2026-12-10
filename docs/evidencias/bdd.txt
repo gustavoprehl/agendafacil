@@ -1,0 +1,97 @@
+USING RUNNER: behave.runner:Runner
+Funcionalidade: Realizar agendamento
+  Contexto: 
+
+  Cenário: Agendamento realizado com sucesso
+    Dado que o sistema possui os serviços padrão cadastrados ... passed
+    Quando eu agendo "Massagem" para "Maria Silva" em "2026-01-16" às "10:00" ... passed
+    Então a resposta deve ter o status 201 ... passed
+    E o agendamento deve estar com o status "CONFIRMED" ... passed
+    E o agendamento deve terminar às "11:30" ... passed
+    E deve existir 1 agendamento cadastrado ... passed
+
+  Esquema do Cenário: Impedir agendamento em horário ocupado (RN04) – mesmo horário -- @1.1 
+    Dado que o sistema possui os serviços padrão cadastrados ... passed
+    Dado que existe um agendamento confirmado de "Manicure" em "2026-01-16" às "10:00" ... passed
+    Quando eu agendo "Corte de cabelo" para "João Souza" em "2026-01-16" às "10:00" ... passed
+    Então a resposta deve ter o status 409 ... passed
+    E o código de erro deve ser "SLOT_UNAVAILABLE" ... passed
+    E deve existir 1 agendamento cadastrado ... passed
+
+  Esquema do Cenário: Impedir agendamento em horário ocupado (RN04) – sobreposição parcial -- @1.2 
+    Dado que o sistema possui os serviços padrão cadastrados ... passed
+    Dado que existe um agendamento confirmado de "Manicure" em "2026-01-16" às "10:00" ... passed
+    Quando eu agendo "Massagem" para "João Souza" em "2026-01-16" às "09:30" ... passed
+    Então a resposta deve ter o status 409 ... passed
+    E o código de erro deve ser "SLOT_UNAVAILABLE" ... passed
+    E deve existir 1 agendamento cadastrado ... passed
+
+  Esquema do Cenário: Impedir agendamento em horário ocupado (RN04) – horário contido -- @1.3 
+    Dado que o sistema possui os serviços padrão cadastrados ... passed
+    Dado que existe um agendamento confirmado de "Manicure" em "2026-01-16" às "10:00" ... passed
+    Quando eu agendo "Corte de cabelo" para "João Souza" em "2026-01-16" às "10:15" ... passed
+    Então a resposta deve ter o status 409 ... passed
+    E o código de erro deve ser "SLOT_UNAVAILABLE" ... passed
+    E deve existir 1 agendamento cadastrado ... passed
+
+  Cenário: Permitir agendamento logo após outro (intervalos encostados não conflitam)
+    Dado que o sistema possui os serviços padrão cadastrados ... passed
+    Dado que existe um agendamento confirmado de "Manicure" em "2026-01-16" às "10:00" ... passed
+    Quando eu agendo "Corte de cabelo" para "João Souza" em "2026-01-16" às "11:00" ... passed
+    Então a resposta deve ter o status 201 ... passed
+    E o agendamento deve estar com o status "CONFIRMED" ... passed
+    E deve existir 2 agendamentos cadastrados ... passed
+
+  Cenário: Rejeitar agendamento em data passada (RN03)
+    Dado que o sistema possui os serviços padrão cadastrados ... passed
+    Quando eu agendo "Corte de cabelo" para "Maria Silva" em "2026-01-15" às "08:30" ... passed
+    Então a resposta deve ter o status 422 ... passed
+    E o código de erro deve ser "PAST_DATE_NOT_ALLOWED" ... passed
+    E não deve existir nenhum agendamento cadastrado ... passed
+
+Funcionalidade: Cancelar agendamento
+  Contexto: 
+
+  Cenário: Cancelar agendamento libera o horário (RN05, RN06)
+    Dado que o sistema possui os serviços padrão cadastrados ... passed
+    Dado que existe um agendamento confirmado de "Manicure" em "2026-01-16" às "10:00" ... passed
+    Quando eu cancelo esse agendamento ... passed
+    Então a resposta deve ter o status 200 ... passed
+    E o agendamento deve estar com o status "CANCELLED" ... passed
+    Quando eu agendo "Manicure" para "João Souza" em "2026-01-16" às "10:00" ... passed
+    Então a resposta deve ter o status 201 ... passed
+    E o agendamento deve estar com o status "CONFIRMED" ... passed
+    E deve existir 2 agendamentos cadastrados ... passed
+
+  Cenário: Impedir cancelamento de agendamento já cancelado (RN05)
+    Dado que o sistema possui os serviços padrão cadastrados ... passed
+    Dado que existe um agendamento confirmado de "Barba" em "2026-01-16" às "14:00" ... passed
+    E esse agendamento foi cancelado ... passed
+    Quando eu cancelo esse agendamento ... passed
+    Então a resposta deve ter o status 409 ... passed
+    E o código de erro deve ser "APPOINTMENT_ALREADY_CANCELLED" ... passed
+
+  Cenário: Impedir cancelamento de agendamento inexistente (RN05)
+    Dado que o sistema possui os serviços padrão cadastrados ... passed
+    Quando eu cancelo o agendamento de id 999 ... passed
+    Então a resposta deve ter o status 404 ... passed
+    E o código de erro deve ser "APPOINTMENT_NOT_FOUND" ... passed
+
+Funcionalidade: Consultar serviços
+
+  Cenário: Listar os serviços cadastrados
+    Dado que o sistema possui os serviços padrão cadastrados ... passed
+    Quando eu consulto a lista de serviços ... passed
+    Então a resposta deve ter o status 200 ... passed
+    E devem ser retornados 4 serviços ... passed
+    E a lista deve conter os serviços: ... passed
+      | nome            | duração | preço  |
+      | Corte de cabelo | 30      | 45.00  |
+      | Barba           | 30      | 30.00  |
+      | Manicure        | 60      | 40.00  |
+      | Massagem        | 90      | 120.00 |
+
+3 features passed, 0 failed, 0 skipped
+10 scenarios passed, 0 failed, 0 skipped
+59 steps passed, 0 failed, 0 skipped
+Took 0min 0.255s

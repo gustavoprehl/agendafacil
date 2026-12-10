@@ -1,0 +1,84 @@
+<testsuite name="agendamento.Realizar agendamento" tests="6" errors="0" failures="0" skipped="0" time="0.156126" timestamp="2026-12-10T09:15:53.707025" hostname="local"><testcase classname="agendamento.Realizar agendamento" name="Agendamento realizado com sucesso" status="passed" time="0.026858"><system-out>
+<![CDATA[
+@scenario.begin
+  Cenário: Agendamento realizado com sucesso
+    Dado que o sistema possui os serviços padrão cadastrados ... passed in 0.000s
+    Quando eu agendo "Massagem" para "Maria Silva" em "2026-01-16" às "10:00" ... passed in 0.022s
+    Então a resposta deve ter o status 201 ... passed in 0.000s
+    E o agendamento deve estar com o status "CONFIRMED" ... passed in 0.000s
+    E o agendamento deve terminar às "11:30" ... passed in 0.000s
+    E deve existir 1 agendamento cadastrado ... passed in 0.005s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="agendamento.Realizar agendamento" name="Impedir agendamento em horário ocupado (RN04) – mesmo horário -- @1.1 " status="passed" time="0.042836"><system-out>
+<![CDATA[
+@scenario.begin
+  Esquema do Cenário: Impedir agendamento em horário ocupado (RN04) – mesmo horário -- @1.1 
+    Dado que o sistema possui os serviços padrão cadastrados ... passed in 0.000s
+    Dado que existe um agendamento confirmado de "Manicure" em "2026-01-16" às "10:00" ... passed in 0.016s
+    Quando eu agendo "Corte de cabelo" para "João Souza" em "2026-01-16" às "10:00" ... passed in 0.016s
+    Então a resposta deve ter o status 409 ... passed in 0.000s
+    E o código de erro deve ser "SLOT_UNAVAILABLE" ... passed in 0.000s
+    E deve existir 1 agendamento cadastrado ... passed in 0.011s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="agendamento.Realizar agendamento" name="Impedir agendamento em horário ocupado (RN04) – sobreposição parcial -- @1.2 " status="passed" time="0.028565"><system-out>
+<![CDATA[
+@scenario.begin
+  Esquema do Cenário: Impedir agendamento em horário ocupado (RN04) – sobreposição parcial -- @1.2 
+    Dado que o sistema possui os serviços padrão cadastrados ... passed in 0.000s
+    Dado que existe um agendamento confirmado de "Manicure" em "2026-01-16" às "10:00" ... passed in 0.016s
+    Quando eu agendo "Massagem" para "João Souza" em "2026-01-16" às "09:30" ... passed in 0.000s
+    Então a resposta deve ter o status 409 ... passed in 0.000s
+    E o código de erro deve ser "SLOT_UNAVAILABLE" ... passed in 0.000s
+    E deve existir 1 agendamento cadastrado ... passed in 0.012s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="agendamento.Realizar agendamento" name="Impedir agendamento em horário ocupado (RN04) – horário contido -- @1.3 " status="passed" time="0.02496"><system-out>
+<![CDATA[
+@scenario.begin
+  Esquema do Cenário: Impedir agendamento em horário ocupado (RN04) – horário contido -- @1.3 
+    Dado que o sistema possui os serviços padrão cadastrados ... passed in 0.000s
+    Dado que existe um agendamento confirmado de "Manicure" em "2026-01-16" às "10:00" ... passed in 0.014s
+    Quando eu agendo "Corte de cabelo" para "João Souza" em "2026-01-16" às "10:15" ... passed in 0.007s
+    Então a resposta deve ter o status 409 ... passed in 0.000s
+    E o código de erro deve ser "SLOT_UNAVAILABLE" ... passed in 0.000s
+    E deve existir 1 agendamento cadastrado ... passed in 0.004s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="agendamento.Realizar agendamento" name="Permitir agendamento logo após outro (intervalos encostados não conflitam)" status="passed" time="0.016613"><system-out>
+<![CDATA[
+@scenario.begin
+  Cenário: Permitir agendamento logo após outro (intervalos encostados não conflitam)
+    Dado que o sistema possui os serviços padrão cadastrados ... passed in 0.000s
+    Dado que existe um agendamento confirmado de "Manicure" em "2026-01-16" às "10:00" ... passed in 0.016s
+    Quando eu agendo "Corte de cabelo" para "João Souza" em "2026-01-16" às "11:00" ... passed in 0.001s
+    Então a resposta deve ter o status 201 ... passed in 0.000s
+    E o agendamento deve estar com o status "CONFIRMED" ... passed in 0.000s
+    E deve existir 2 agendamentos cadastrados ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="agendamento.Realizar agendamento" name="Rejeitar agendamento em data passada (RN03)" status="passed" time="0.016294"><system-out>
+<![CDATA[
+@scenario.begin
+  Cenário: Rejeitar agendamento em data passada (RN03)
+    Dado que o sistema possui os serviços padrão cadastrados ... passed in 0.000s
+    Quando eu agendo "Corte de cabelo" para "Maria Silva" em "2026-01-15" às "08:30" ... passed in 0.016s
+    Então a resposta deve ter o status 422 ... passed in 0.000s
+    E o código de erro deve ser "PAST_DATE_NOT_ALLOWED" ... passed in 0.000s
+    E não deve existir nenhum agendamento cadastrado ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>
