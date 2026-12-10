@@ -1,0 +1,19 @@
+<testsuite name="consultar_servicos.Consultar serviços" tests="1" errors="0" failures="0" skipped="0" time="0.0" timestamp="2026-12-10T09:15:53.848494" hostname="local"><testcase classname="consultar_servicos.Consultar serviços" name="Listar os serviços cadastrados" status="passed" time="0.0"><system-out>
+<![CDATA[
+@scenario.begin
+  Cenário: Listar os serviços cadastrados
+    Dado que o sistema possui os serviços padrão cadastrados ... passed in 0.000s
+    Quando eu consulto a lista de serviços ... passed in 0.000s
+    Então a resposta deve ter o status 200 ... passed in 0.000s
+    E devem ser retornados 4 serviços ... passed in 0.000s
+    E a lista deve conter os serviços: ... passed in 0.000s
+      | nome            | duração | preço  |
+      | Corte de cabelo | 30      | 45.00  |
+      | Barba           | 30      | 30.00  |
+      | Manicure        | 60      | 40.00  |
+      | Massagem        | 90      | 120.00 |
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>

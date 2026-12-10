@@ -1,0 +1,44 @@
+<testsuite name="cancelamento.Cancelar agendamento" tests="3" errors="0" failures="0" skipped="0" time="0.098867" timestamp="2026-12-10T09:15:53.823675" hostname="local"><testcase classname="cancelamento.Cancelar agendamento" name="Cancelar agendamento libera o horário (RN05, RN06)" status="passed" time="0.027895"><system-out>
+<![CDATA[
+@scenario.begin
+  Cenário: Cancelar agendamento libera o horário (RN05, RN06)
+    Dado que o sistema possui os serviços padrão cadastrados ... passed in 0.000s
+    Dado que existe um agendamento confirmado de "Manicure" em "2026-01-16" às "10:00" ... passed in 0.020s
+    Quando eu cancelo esse agendamento ... passed in 0.005s
+    Então a resposta deve ter o status 200 ... passed in 0.000s
+    E o agendamento deve estar com o status "CANCELLED" ... passed in 0.000s
+    Quando eu agendo "Manicure" para "João Souza" em "2026-01-16" às "10:00" ... passed in 0.003s
+    Então a resposta deve ter o status 201 ... passed in 0.000s
+    E o agendamento deve estar com o status "CONFIRMED" ... passed in 0.000s
+    E deve existir 2 agendamentos cadastrados ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="cancelamento.Cancelar agendamento" name="Impedir cancelamento de agendamento já cancelado (RN05)" status="passed" time="0.054692"><system-out>
+<![CDATA[
+@scenario.begin
+  Cenário: Impedir cancelamento de agendamento já cancelado (RN05)
+    Dado que o sistema possui os serviços padrão cadastrados ... passed in 0.000s
+    Dado que existe um agendamento confirmado de "Barba" em "2026-01-16" às "14:00" ... passed in 0.032s
+    E esse agendamento foi cancelado ... passed in 0.016s
+    Quando eu cancelo esse agendamento ... passed in 0.007s
+    Então a resposta deve ter o status 409 ... passed in 0.000s
+    E o código de erro deve ser "APPOINTMENT_ALREADY_CANCELLED" ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase><testcase classname="cancelamento.Cancelar agendamento" name="Impedir cancelamento de agendamento inexistente (RN05)" status="passed" time="0.016281"><system-out>
+<![CDATA[
+@scenario.begin
+  Cenário: Impedir cancelamento de agendamento inexistente (RN05)
+    Dado que o sistema possui os serviços padrão cadastrados ... passed in 0.000s
+    Quando eu cancelo o agendamento de id 999 ... passed in 0.016s
+    Então a resposta deve ter o status 404 ... passed in 0.000s
+    E o código de erro deve ser "APPOINTMENT_NOT_FOUND" ... passed in 0.000s
+
+@scenario.end
+--------------------------------------------------------------------------------
+]]>
+</system-out></testcase></testsuite>
