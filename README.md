@@ -1,6 +1,6 @@
 # AgendaFácil
 
-[![CI](https://github.com/gustavoprehl/agendafacil/actions/workflows/ci.yml/badge.svg?branch=develop)](https://github.com/gustavoprehl/agendafacil/actions/workflows/ci.yml)
+[![CI](https://github.com/gustavoprehl/agendafacil/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/gustavoprehl/agendafacil/actions/workflows/ci.yml)
 
 API REST de agendamento de serviços, base do trabalho final da disciplina de **Teste de Software** (PUC).
 O sistema é deliberadamente simples. O foco é ter código **testável** em três frentes:
@@ -13,6 +13,7 @@ O sistema é deliberadamente simples. O foco é ter código **testável** em tr�
 
 - Kanban: <https://github.com/users/gustavoprehl/projects/9>
 - Swagger (com a API rodando): <http://localhost:8000/docs>
+- Vídeo de apresentação: _link a adicionar após a gravação (#27)_
 
 ## Integrantes
 
